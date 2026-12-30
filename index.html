@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Escoles en context · L'ESO a Catalunya, municipi a municipi</title>
+  <meta name="description" content="Visualització interactiva del perfil de l'alumnat d'ESO a Catalunya (curs 2025/26): gènere, necessitats de suport educatiu, origen i tipus de centre, municipi a municipi.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#contingut">Salta al contingut</a>
+
+<header class="top">
+  <a class="brand" href="#inici">Escoles en context</a>
+  <nav aria-label="Seccions de la pàgina">
+    <a href="#p1">Resultats</a>
+    <a href="#p2">Suport</a>
+    <a href="#p3">Pública i privada</a>
+    <a href="#p4">Renda</a>
+    <a href="#p5">Oferta</a>
+    <a href="#municipi">El teu municipi</a>
+  </nav>
+  <div id="chip" class="chip" hidden>
+    <span>Municipi: <strong id="chip-nom"></strong></span>
+    <button type="button" id="chip-clear" aria-label="Deixa de seleccionar el municipi">Treu</button>
+  </div>
+</header>
+
+<main id="contingut">
+
+  <!-- ===== Portada: mapa ===== -->
+  <section id="inici" class="hero" aria-labelledby="h-inici">
+    <div class="hero-text">
+      <h1 id="h-inici">Escoles en context</h1>
+      <p class="lead">Quasi 340.000 alumnes cursen l'ESO a Catalunya, però no ho fan en les mateixes condicions. Segons el municipi, canvia qui seu a les aules i en quin tipus de centre.</p>
+      <dl class="kpis" id="kpis" aria-label="Xifres generals del curs 2025/26"></dl>
+      <fieldset class="ctl" id="ctl-map1">
+        <legend>Què vols veure al mapa?</legend>
+      </fieldset>
+      <p class="hint" id="map1-hint">Passa el cursor per sobre d'un municipi o fes-hi clic per seleccionar-lo. També pots triar-ne un a l'apartat <a href="#municipi">El teu municipi</a>.</p>
+    </div>
+    <figure class="hero-map">
+      <div id="map1" class="map"></div>
+      <figcaption id="map1-cap" class="sr-only"></figcaption>
+    </figure>
+  </section>
+
+  <!-- ===== P1 ===== -->
+  <section id="p1" class="sec" aria-labelledby="h-p1">
+    <div class="sec-text">
+      <h2 id="h-p1">Promocionen igual les noies i els nois?</h2>
+      <p>Mirem què va passar amb l'alumnat d'ESO del curs 2024/25 en acabar l'avaluació: si promociona sense pendents, amb assignatures pendents o no promociona. I, al costat, quants alumnes tenen una edat superior a la que toca al seu nivell, un senyal indirecte de repetició.</p>
+      <fieldset class="ctl" id="ctl-p1-tipus"><legend>Tipus de centre</legend></fieldset>
+      <div class="ctl"><label for="sel-p1-nivell">Nivell</label>
+        <select id="sel-p1-nivell"></select></div>
+    </div>
+    <div class="sec-viz">
+      <figure>
+        <figcaption><strong>Resultat de l'avaluació</strong> <span class="unit">% d'alumnes avaluats</span></figcaption>
+        <svg id="c-p1a" class="chart" role="group" aria-labelledby="sum-p1a"></svg>
+        <p id="sum-p1a" class="resum" aria-live="polite"></p>
+        <details><summary>Veure les dades en taula</summary><div class="tbl" id="t-p1a"></div></details>
+      </figure>
+      <figure>
+        <figcaption><strong>Alumnat amb edat superior a la teòrica</strong> <span class="unit">% de l'alumnat matriculat</span></figcaption>
+        <svg id="c-p1b" class="chart" role="group" aria-labelledby="sum-p1b"></svg>
+        <p id="sum-p1b" class="resum" aria-live="polite"></p>
+        <details><summary>Veure les dades en taula</summary><div class="tbl" id="t-p1b"></div></details>
+      </figure>
+      <p class="note">Les dades d'avaluació són del curs 2024/25 i les de matrícula del 2025/26. L'edat superior a la teòrica és un indicador indirecte: no distingeix qui ha repetit de qui s'ha incorporat tard al sistema.</p>
+    </div>
+  </section>
+
+  <!-- ===== P2 ===== -->
+  <section id="p2" class="sec" aria-labelledby="h-p2">
+    <div class="sec-text">
+      <h2 id="h-p2">Necessiten el mateix suport les noies i els nois?</h2>
+      <p>Prop de quatre de cada deu alumnes (el 41%) consten amb alguna necessitat específica de suport educatiu (NESE). El pes és diferent segons el sexe, i també ho és el motiu: hi ha causes en què gairebé només apareixen nois.</p>
+      <fieldset class="ctl" id="ctl-p2-tipus"><legend>Tipus de centre</legend></fieldset>
+    </div>
+    <div class="sec-viz">
+      <figure>
+        <figcaption><strong>Alumnat amb NESE per nivell</strong> <span class="unit">% de l'alumnat matriculat</span></figcaption>
+        <svg id="c-p2a" class="chart" role="group" aria-labelledby="sum-p2a"></svg>
+        <p id="sum-p2a" class="resum" aria-live="polite"></p>
+        <details><summary>Veure les dades en taula</summary><div class="tbl" id="t-p2a"></div></details>
+      </figure>
+      <figure>
+        <figcaption><strong>Quin és el motiu?</strong> <span class="unit">% de dones entre l'alumnat amb cada motiu de NESE</span></figcaption>
+        <svg id="c-p2b" class="chart" role="group" aria-labelledby="sum-p2b"></svg>
+        <p id="sum-p2b" class="resum" aria-live="polite"></p>
+        <details><summary>Veure les dades en taula</summary><div class="tbl" id="t-p2b"></div></details>
+      </figure>
+      <p class="note">Un alumne pot comptar en més d'un motiu, així que no es poden sumar els motius per obtenir el total d'alumnes amb NESE. Es mostren els deu motius amb més registres.</p>
+    </div>
+  </section>
+
+  <!-- ===== P3 ===== -->
+  <section id="p3" class="sec sec-wide" aria-labelledby="h-p3">
+    <div class="sec-text">
+      <h2 id="h-p3">Escola pública o privada: on és l'alumnat amb més necessitats?</h2>
+      <p>La pública escolaritza dos de cada tres alumnes. Però dins d'un mateix municipi, el pes de l'alumnat amb NESE o d'origen no espanyol sovint és molt diferent entre la pública i la privada (concertada o no). Aquí només es comparen els 117 municipis que tenen almenys 50 alumnes en cada sector.</p>
+      <fieldset class="ctl" id="ctl-p3-met"><legend>Indicador</legend></fieldset>
+      <div class="ctl"><label for="sel-p3-com">Comarca</label><select id="sel-p3-com"></select></div>
+      <div class="ctl"><label for="sel-p3-ord">Ordena per</label><select id="sel-p3-ord"></select></div>
+      <div class="ctl"><label for="inp-p3-q">Cerca un municipi</label><input id="inp-p3-q" type="search" autocomplete="off" placeholder="Per exemple, Salt"></div>
+    </div>
+    <div class="sec-viz two">
+      <figure class="fig-map">
+        <figcaption><strong>Bretxa pública – privada</strong> <span class="unit">punts percentuals</span></figcaption>
+        <div id="map3" class="map map-small"></div>
+      </figure>
+      <figure class="fig-dumb">
+        <figcaption><strong id="dumb-title"></strong> <span class="unit" id="dumb-unit"></span></figcaption>
+        <svg id="c-p3-axis" class="chart axis-only" aria-hidden="true"></svg>
+        <div class="scroll" id="p3-scroll" tabindex="0" aria-label="Llista de municipis, desplaça't per veure'n més">
+          <svg id="c-p3" class="chart" role="group" aria-labelledby="sum-p3"></svg>
+        </div>
+        <p id="sum-p3" class="resum" aria-live="polite"></p>
+        <details><summary>Veure les dades en taula</summary><div class="tbl" id="t-p3"></div></details>
+      </figure>
+      <p class="note">Bretxa = percentatge a la pública menys percentatge a la privada (concertada i no concertada juntes). Un valor positiu vol dir que la pública n'acull proporcionalment més. Els municipis en gris no tenen prou alumnat en algun dels dos sectors per fer la comparació.</p>
+    </div>
+  </section>
+
+  <!-- ===== P4 ===== -->
+  <section id="p4" class="sec" aria-labelledby="h-p4">
+    <div class="sec-text">
+      <h2 id="h-p4">Compta la renda del territori?</h2>
+      <p>Mirem si el perfil de l'alumnat i l'oferta escolar canvien amb la riquesa del territori. Fem servir la renda familiar disponible bruta (RFDB) per habitant de 2023, de l'Idescat, que només està publicada a escala comarcal i per municipis de més de 1.000 habitants.</p>
+      <div class="ctl"><label for="sel-p4-y">Compara la renda amb</label><select id="sel-p4-y"></select></div>
+    </div>
+    <div class="sec-viz">
+      <figure>
+        <figcaption><strong id="p4-title"></strong> <span class="unit">una bombolla per comarca, mida segons l'alumnat d'ESO</span></figcaption>
+        <svg id="c-p4" class="chart" role="group" aria-labelledby="sum-p4"></svg>
+        <p id="sum-p4" class="resum" aria-live="polite"></p>
+        <details><summary>Veure les dades en taula</summary><div class="tbl" id="t-p4"></div></details>
+      </figure>
+      <p class="note">Només hi ha 43 comarques, i la renda comarcal amaga diferències entre municipis. La línia de tendència descriu una associació, no una causa.</p>
+    </div>
+  </section>
+
+  <!-- ===== P5 ===== -->
+  <section id="p5" class="sec" aria-labelledby="h-p5">
+    <div class="sec-text">
+      <h2 id="h-p5">Quina oferta escolar hi ha a cada municipi?</h2>
+      <p>Alguns municipis només tenen escola pública; en altres, la privada escolaritza la majoria de l'alumnat. I el nombre d'alumnes per grup també canvia molt de lloc a lloc. Cada bombolla és un municipi.</p>
+      <div class="ctl"><label for="rng-p5">Alumnat mínim a l'ESO: <output id="out-p5">100</output></label>
+        <input id="rng-p5" type="range" min="0" max="1500" step="50" value="100"></div>
+    </div>
+    <div class="sec-viz">
+      <figure>
+        <figcaption><strong>Pes de la privada i alumnes per grup</strong> <span class="unit">mida = alumnat · color = % d'alumnat amb NESE</span></figcaption>
+        <svg id="c-p5" class="chart" role="group" aria-labelledby="sum-p5"></svg>
+        <div id="leg-p5" class="legend-bar"></div>
+        <p id="sum-p5" class="resum" aria-live="polite"></p>
+        <details><summary>Veure les dades en taula</summary><div class="tbl" id="t-p5"></div></details>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ===== Fitxa ===== -->
+  <section id="municipi" class="sec sec-wide" aria-labelledby="h-mun">
+    <div class="sec-text">
+      <h2 id="h-mun">Mira el teu municipi</h2>
+      <p>Tria un municipi per veure'n la fitxa completa i comparar-lo amb el conjunt de Catalunya. També el pots seleccionar fent clic als mapes i gràfics de dalt.</p>
+      <div class="ctl"><label for="inp-mun">Municipi</label>
+        <input id="inp-mun" list="dl-mun" autocomplete="off" placeholder="Escriu-ne el nom">
+        <datalist id="dl-mun"></datalist></div>
+    </div>
+    <div class="sec-viz">
+      <div id="fitxa" class="fitxa" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section id="dades" class="sec sec-wide about" aria-labelledby="h-dades">
+    <div class="sec-text">
+      <h2 id="h-dades">Sobre les dades</h2>
+    </div>
+    <div class="sec-viz about-body">
+      <h3>D'on surten</h3>
+      <p>Estadístiques de l'ensenyament del Departament d'Educació i Formació Professional (Generalitat de Catalunya), apartat «curs actual», ESO: alumnes matriculats, alumnes avaluats del curs anterior, motius de NESE, alumnes estrangers, centres i grups (publicades entre maig i setembre de 2026). La renda és la renda familiar disponible bruta per habitant de 2023 (dada provisional) de l'Idescat, publicada el 29 d'abril de 2026. Els límits municipals provenen d'es-atlas, a partir de dades de l'Instituto Geográfico Nacional (CC BY 4.0).</p>
+      <h3>Què he calculat</h3>
+      <p>Les taules són recomptes agregats (no alumnes individuals). He creat una taula d'un municipi per fila amb indicadors propis: taxa de NESE, percentatge d'origen no espanyol, bretxa pública–privada, taxa de promoció, alumnes per grup i pes de la privada. La taula completa es pot <a href="data/taula_municipis.csv" download>descarregar en CSV</a>.</p>
+      <h3>Limitacions</h3>
+      <ul>
+        <li>Els resultats d'avaluació són del curs 2024/25; la resta de dades, del 2025/26.</li>
+        <li>La renda només es coneix per comarca en aquesta visualització; tots els municipis d'una comarca hi comparteixen valor.</li>
+        <li>L'«edat superior a la teòrica» no mesura la repetició directament.</li>
+        <li>Els motius de NESE poden comptar un mateix alumne més d'una vegada.</li>
+        <li>Els percentatges de municipis amb pocs alumnes són poc estables; per això hi ha llindars mínims.</li>
+        <li>Les diferències que es mostren són descriptives: no controlen pel perfil de l'alumnat de cada centre i no demostren causes.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>Projecte de la pràctica final de Visualització de Dades · Màster de Ciència de Dades · UOC. Codi sota llicència MIT. Tipografies: Bricolage Grotesque i Atkinson Hyperlegible (SIL OFL). Gràfics amb D3.</p>
+</footer>
+
+<div id="tip" class="tip" role="presentation"></div>
+
+<script src="js/d3.min.js"></script>
+<script src="js/topojson-client.min.js"></script>
+<script src="data/data.js"></script>
+<script src="data/geo.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
