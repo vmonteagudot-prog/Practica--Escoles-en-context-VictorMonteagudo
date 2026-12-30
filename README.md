@@ -19,7 +19,7 @@ python3 -m http.server 8000
 - `data/raw/`: CSV originals del Departament d'Educació i Formació Professional (Generalitat de Catalunya) i renda comarcal de l'Idescat.
 - `data/taula_municipis.csv`: taula analítica d'un municipi per fila amb els indicadors derivats.
 - `prepare_data.py`: script que genera `data/data.js` i la taula a partir de `data/raw/` (requereix Python 3, pandas i numpy).
-- `GUIO_VIDEO.md`: guió de 5 minuts per al vídeo explicatiu.
+
 
 ## Fonts de dades
 - Departament d'Educació i Formació Professional. *Estadístiques de l'ensenyament, curs actual, ESO.* https://educacio.gencat.cat/ca/departament/estadistiques/estadistiques-ensenyament/curs-actual/eso/
@@ -29,9 +29,4 @@ python3 -m http.server 8000
 ## Llicències
 Codi sota llicència MIT (vegeu `LICENSE`). D3 (ISC) i topojson-client (ISC) inclosos. Tipografies Bricolage Grotesque i Atkinson Hyperlegible sota SIL Open Font License. Comprova les condicions d'ús de les dades al portal d'origen.
 
-## Publicar a GitHub Pages
-1. Crea un repositori **públic** a GitHub (per exemple `escoles-en-context`).
-2. Puja'n tot el contingut d'aquesta carpeta (incloent `.nojekyll`, `LICENSE` i `data/`).
-3. A *Settings → Pages*, tria *Deploy from a branch*, branca `main` i carpeta `/ (root)`.
-4. En un parell de minuts la pàgina serà a `https://EL_TEU_USUARI.github.io/NOM_DEL_REPOSITORI/`.
-5. Edita `LICENSE` i aquest README amb el teu nom i l'enllaç final.
+
