@@ -3,10 +3,10 @@
 Visualització interactiva del perfil de l'alumnat d'ESO a Catalunya (curs 2025/26): gènere, necessitats específiques de suport educatiu (NESE), origen i tipus de centre, municipi a municipi.
 Pràctica final de Visualització de Dades · Màster de Ciència de Dades (UOC).
 
-**Visualització en línia:** `https://EL_TEU_USUARI.github.io/NOM_DEL_REPOSITORI/`
-
+**Visualització en línia:** 
+https://github.com/vmonteagudot-prog/Practica--Escoles-en-context-VictorMonteagudo/edit/main/README.md
 ## Executar-la en local
-No cal instal·lar res. Obre `index.html` al navegador, o bé, per simular un servidor:
+No cal instal·lar res. Obre `index.html`
 
 ```bash
 python3 -m http.server 8000
